@@ -5,8 +5,7 @@ import { NavMenuRefContext } from './nav-menu-ref-context.js'
 
 export const NavMenuPortal = ({ children }: React.PropsWithChildren) => {
   const ctx = useContext(NavMenuRefContext)
-  const [target, setTarget] = useState<HTMLDivElement>()
-
+  const [target, setTarget] = useState<HTMLElement | undefined>()
   useEffect(() => {
     if (ctx?.current) {
       setTarget(ctx.current)

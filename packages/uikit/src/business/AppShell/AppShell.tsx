@@ -66,7 +66,7 @@ export const AppShell = ({ variant = 'sidebar', topbar, banner, navbar, children
   const isFloating = variant === 'floating'
   const isChrome = isInset || isFloating
 
-  const navMenuRef = useRef<HTMLDivElement>(null)
+  const navMenuRef = useRef<HTMLUListElement>(null)
   const bannerRef = useRef<HTMLDivElement>(null)
   const [withBanner, setWithBanner] = useState(false)
   const [internalCollapsed, setInternalCollapsed] = useState(false)
