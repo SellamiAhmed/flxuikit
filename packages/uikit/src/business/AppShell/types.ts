@@ -33,6 +33,8 @@ export interface AppSidenavNotification {
 export interface AppSidenavUtilityAction {
   id: string
   ariaLabel: string
+  /** Visible text in the `inset` variant (falls back to ariaLabel). */
+  label?: string
   icon: ReactNode
   href?: string
   onClick?: () => void
@@ -40,6 +42,8 @@ export interface AppSidenavUtilityAction {
     className: string
     'aria-label': string
     onClick: (event: React.MouseEvent) => void
+    /** Only provided by the `inset` footer. Spread it into your <Link {...linkProps} />. */
+    children?: ReactNode
   }) => ReactNode
 }
 

@@ -1,3 +1,14 @@
+/* ============================================================
+   AppShell / navbar / index.module.css  — FULL FILE (v2.1)
+   Part 1: base (sidebar variant) — cleaned
+   Part 2: variants (inset + floating) — block between the markers
+   ============================================================ */
+
+/* ── Shared focus ring (was `outline: none` with no replacement) ── */
+:root {
+  --flx-focus-ring: 2px solid var(--ds-color-border-focused, var(--ds-color-text-brand));
+}
+
 /* ── Navbar Wrapper ── */
 .navbarWrapper {
   flex-shrink: 0;
@@ -69,6 +80,7 @@
   font-family: var(--ds-font-family-sans);
 }
 
+/* Collapse toggle in full mode (single definition — the duplicate was removed) */
 .collapseToggleButton {
   width: 28px;
   height: 28px;
@@ -85,10 +97,13 @@
 }
 
 .collapseToggleButton:focus-visible {
-  outline: none;
+  outline: var(--flx-focus-ring);
+  outline-offset: 2px;
 }
 
-/* ── Expand Button ── */
+/* ── Expand Button ──
+   KEPT on purpose: ExpandNavbarButton.tsx has no module of its own and may import these classes.
+   Search the repo for `expandNavbarButton`; if nothing uses them, delete this section. */
 .expandNavbarButtonWrap {
   position: absolute;
   top: 12px;
@@ -196,7 +211,8 @@
 }
 
 .navButton:focus-visible {
-  outline: none;
+  outline: var(--flx-focus-ring);
+  outline-offset: -2px;
 }
 
 .navButton.navButton.active,
@@ -297,6 +313,11 @@
   background: var(--ds-color-background-neutral-subtle-hovered);
 }
 
+.childLink:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: -2px;
+}
+
 .childLink.childLink.active,
 .childLink.childLink[data-active='true'] {
   background: var(--ds-color-background-brand-subtlest);
@@ -308,21 +329,9 @@
   cursor: not-allowed;
 }
 
-/* ── Rail Mode ── */
-.navbarCollapsed {
-  width: 56px;
-  padding: 10px 8px 8px;
-  align-items: center;
-}
-
-.navbarCollapsed .navbarSection {
-  align-items: center;
-}
-
-.navbarCollapsed .navbarMenu {
-  align-items: center;
-  gap: 6px;
-}
+/* ── Rail Mode ──
+   (removed: `.navbarCollapsed*` rules — the class is never applied; rail works through
+    `.railItem` + the --app-shell-navbar-width variable.) */
 
 /* Rail Header */
 .railHeader {
@@ -364,6 +373,11 @@
   background: var(--ds-color-background-neutral-subtle-hovered);
 }
 
+.railToggleButton:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: 2px;
+}
+
 /* Rail Nav Items */
 .railItem {
   position: relative;
@@ -401,6 +415,11 @@
   background: var(--ds-color-background-neutral-subtle-hovered);
 }
 
+.railNavButton:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: -2px;
+}
+
 .railNavButton.railNavButton.railNavButtonActive,
 .railNavButton.railNavButton[data-active='true'] {
   color: var(--ds-color-text-brand) !important;
@@ -422,23 +441,184 @@
   background: var(--ds-color-background-danger-bold);
 }
 
-/* Collapse toggle in full mode */
-.collapseToggleButton {
-  width: 28px;
-  height: 28px;
+/* >>> flx-shell-variants:start (replace this whole block when upgrading) */
+/* Scoped by [data-chrome] (inset + floating) and [data-variant='floating'], both set by <Navbar />.
+   They out-specify the base !important rules on purpose (same pattern you already use). */
+
+/* Sidebar sits directly on the chrome: no fill, no hairline (the panel draws the edge) */
+.navbarWrapper[data-chrome] {
+  background: transparent;
+}
+
+.navbar[data-chrome] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Active = filled pill */
+.navbar[data-chrome] .navButton.navButton.active,
+.navbar[data-chrome] .navButton.navButton[data-active=''],
+.navbar[data-chrome] .navButton.navButton[data-active='true'],
+.navbar[data-chrome] .railNavButton.railNavButton.railNavButtonActive,
+.navbar[data-chrome] .railNavButton.railNavButton[data-active='true'] {
+  background: var(--flx-item-active-bg);
+  color: var(--ds-color-text) !important;
+  font-weight: 600;
+}
+
+.navbar[data-chrome] .navButton.navButton.active .navLeadIcon,
+.navbar[data-chrome] .navButton.navButton[data-active='true'] .navLeadIcon {
+  color: var(--ds-color-icon-brand);
+}
+
+/* Hover must not hide the active fill */
+.navbar[data-chrome] .navButton:hover,
+.navbar[data-chrome] .railNavButton:hover {
+  background: var(--ds-color-interaction-hovered);
+}
+
+.navbar[data-chrome] .navButton.navButton.active:hover,
+.navbar[data-chrome] .railNavButton.railNavButton.railNavButtonActive:hover {
+  background: var(--flx-item-active-bg);
+}
+
+/* Sub-items follow the same pill language (instead of the brand-tinted style) */
+.navbar[data-chrome] .childLink.childLink.active,
+.navbar[data-chrome] .childLink.childLink[data-active='true'] {
+  background: var(--flx-item-active-bg);
+  color: var(--ds-color-text) !important;
+  font-weight: 500;
+}
+
+.navbar[data-chrome] .childLink:hover {
+  background: var(--ds-color-interaction-hovered);
+}
+
+.navbar[data-chrome] .childLink.childLink.active:hover {
+  background: var(--flx-item-active-bg);
+}
+
+/* ── floating (ngrok): dark labels, quiet grey icons, regular weight, tight density ── */
+.navbar[data-variant='floating'] .navButton.navButton {
+  color: var(--ds-color-text) !important;
+  min-height: 28px;
+  padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid var(--ds-color-border);
-  background: var(--ds-elevation-surface-raised);
+  gap: 10px;
+}
+
+.navbar[data-variant='floating'] .navButton.navButton .navLeadIcon {
   color: var(--ds-color-text-subtle);
 }
 
-.collapseToggleButton:hover {
+.navbar[data-variant='floating'] .navButton.navButton.active,
+.navbar[data-variant='floating'] .navButton.navButton[data-active='true'] {
+  font-weight: 500;
+}
+
+.navbar[data-variant='floating'] .navButton.navButton.active .navLeadIcon,
+.navbar[data-variant='floating'] .navButton.navButton[data-active='true'] .navLeadIcon {
+  color: var(--ds-color-text);
+}
+
+.navbar[data-variant='floating'] .navItem {
+  margin-bottom: 1px;
+}
+
+.navbar[data-variant='floating'] .groupList {
+  gap: 1px;
+}
+
+.navbar[data-variant='floating'] .groupLabel {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 8px 0 4px;
+  padding: 0 8px;
+}
+
+.navbar[data-variant='floating'] .childLink {
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.navbar[data-variant='floating'] .insetFooterDivider {
+  margin: 8px 0;
+}
+
+/* ── NavMenuGroup ── */
+.group {
+  list-style: none;
+  margin: 0 0 var(--ds-space-200);
+}
+
+.groupLabel {
+  display: block;
+  margin: 4px 0;
+  padding: 0 10px;
+  font-family: var(--ds-font-family-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-color-text-subtle);
+}
+
+.groupList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupDivider {
+  display: block;
+  height: 1px;
+  margin: 6px 10px 8px;
+  background: var(--ds-color-border);
+}
+
+/* ── Footer (inset/floating) ── */
+.insetFooterList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.insetFooterDivider {
+  height: 1px;
+  margin: 8px -12px; /* bleeds over the section's 12px side padding */
+  background: var(--ds-color-border);
+}
+
+.footerAccount {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* ── Sidebar toggle (rendered in the PAGE header, outside .navbar → no .navbar prefix) ── */
+.sidebarToggle.sidebarToggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ds-color-text);
+  background: transparent;
+}
+
+.sidebarToggle.sidebarToggle:hover {
   color: var(--ds-color-text);
   background: var(--ds-color-background-neutral-subtle-hovered);
 }
 
-/* Hide sections in rail */
-.navbarCollapsed .navbarNotificationsSection,
-.navbarCollapsed .navbarAboveMenu {
-  display: none;
+.sidebarToggle.sidebarToggle:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: 2px;
 }
+/* <<< flx-shell-variants:end */

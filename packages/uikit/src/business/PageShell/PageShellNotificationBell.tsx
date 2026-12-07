@@ -1,5 +1,4 @@
-import { IconBell } from '@tabler/icons-react'
-
+import { IconBell } from '../../icons/index.js'
 import { ActionIcon, Menu } from '../../primitive/index.js'
 
 import classes from './PageShellNotificationBell.module.css'
@@ -35,7 +34,7 @@ export const PageShellNotificationBell = ({
 
   const bellContent = (
     <span className={classes.inner}>
-      {icon ?? <IconBell size={16} aria-hidden="true" />}
+      {icon ?? <IconBell size={16} strokeWidth={1.25} aria-hidden="true" />}
       {hasIndicator &&
         (dot ? (
           <span className={classes.badgeDot} aria-hidden="true" />

@@ -37,9 +37,9 @@
 }
 
 .header.header {
-  display: grid; /* beats the base display: flex */
+  display: grid;
+  border-bottom: 1px solid var(--ds-color-border);
 }
-
 .body.body {
   flex: 1;
   width: 100%;
@@ -73,13 +73,10 @@
   min-height: 56px;
   padding: var(--ds-space-150) var(--ds-space-300);
   background: var(--ds-elevation-surface);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--ds-color-border); /* était: transparent */
   flex-shrink: 0;
-  transition:
-    box-shadow 200ms ease,
-    border-color 200ms ease;
+  transition: box-shadow 200ms ease;
 }
-
 /* Left column: flush left */
 .header > :first-child {
   justify-self: start;
@@ -104,7 +101,6 @@
 
 /* Scrolled: hairline border + subtle shadow */
 .headerScrolled {
-  border-bottom-color: var(--ds-color-border);
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
 }
 
@@ -289,3 +285,138 @@
   padding: 0 4px;
   border: 2px solid var(--ds-elevation-surface);
 }
+
+/* >>> flx-shell-variants:start (replace this whole block when upgrading) */
+/* Panel background/border comes from AppShellBody; the shell stays transparent-safe */
+.shellInset,
+.shellFloating {
+  background: transparent;
+}
+
+/* ── inset (Neon): title row inside the page ── */
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+  margin-bottom: var(--ds-space-300);
+}
+
+.pageBreadcrumbs {
+  font: var(--ds-font-body-small);
+  color: var(--ds-color-text-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050);
+}
+
+.pageHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-200);
+  min-height: 40px;
+}
+
+.pageHeaderMain {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-150);
+  min-width: 0;
+}
+
+.pageHeaderText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pageSubtitle {
+  margin: 2px 0 0;
+  font: var(--ds-font-body-small);
+  color: var(--ds-color-text-subtle);
+}
+
+.pageHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+  flex-shrink: 0;
+}
+
+.pageSecondaryNav {
+  margin-top: var(--ds-space-150);
+}
+
+@media (max-width: 640px) {
+  .pageHeaderRow {
+    flex-wrap: wrap;
+  }
+}
+
+/* ── floating (ngrok): header bar inside the card, left-aligned, permanent hairline ──
+   Doubled selector beats Mantine Group's own styles regardless of stylesheet order. */
+.floatingHeader.floatingHeader {
+  min-height: 56px;
+  padding: 0 var(--ds-space-200);
+  background: var(--ds-elevation-surface);
+  border-bottom: 1px solid var(--ds-color-border);
+  flex-shrink: 0;
+}
+
+.floatingHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050);
+  margin-right: var(--ds-space-150);
+  flex-shrink: 0;
+}
+
+.floatingHeaderTitle {
+  font: var(--ds-font-weight-medium, 500) var(--ds-font-size-100, 14px) / 1.2 var(--ds-font-family-sans);
+  color: var(--ds-color-text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floatingBreadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050);
+  min-width: 0;
+  font: var(--ds-font-weight-medium, 500) var(--ds-font-size-100, 14px) / 1.2 var(--ds-font-family-sans);
+  color: var(--ds-color-text-subtle);
+}
+
+.floatingHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+  margin-left: var(--ds-space-150);
+  flex-shrink: 0;
+}
+
+.floatingSecondaryNav {
+  flex-shrink: 0;
+  padding: 0 var(--ds-space-200);
+  border-bottom: 1px solid var(--ds-color-border);
+  background: var(--ds-elevation-surface);
+}
+
+/* ── Footer pinned to the bottom of the shell, outside the scroller ── */
+.stickyFooter {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: var(--ds-space-150) var(--ds-space-300);
+  background: var(--ds-elevation-surface);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-size-100, 13px);
+}
+/* <<< flx-shell-variants:end */

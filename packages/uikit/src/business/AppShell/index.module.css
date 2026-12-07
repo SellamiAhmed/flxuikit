@@ -52,3 +52,91 @@
   flex-direction: column;
   gap: 8px;
 }
+
+/* >>> flx-shell-variants:start (replace this whole block when upgrading) */
+/* Shared by inset + floating: tinted chrome behind sidebar and panel.
+   Retune with --flx-chrome-bg, --flx-item-active-bg, --flx-panel-radius, --flx-panel-gap, --flx-topbar-height */
+.appShellRoot[data-chrome] {
+  --flx-chrome-bg: var(--ds-elevation-surface-sunken, color-mix(in srgb, var(--ds-elevation-surface), #000 4%));
+  --flx-item-active-bg: var(--ds-color-background-neutral-subtle-pressed, var(--ds-color-interaction-hovered));
+  --flx-panel-radius: 12px;
+  --flx-panel-gap: 6px;
+  --flx-topbar-height: 52px;
+
+  background-color: var(--flx-chrome-bg);
+}
+
+.appShellRoot[data-chrome] .appShellMain {
+  background: transparent;
+}
+
+/* inset (Neon): panel glued to the top/left edges, only the top-left corner is rounded */
+.appShellRoot[data-variant='inset'] .appShellBody {
+  background-color: var(--ds-elevation-surface);
+  border-top: 1px solid var(--ds-color-border);
+  border-left: 1px solid var(--ds-color-border);
+  border-top-left-radius: var(--flx-panel-radius);
+}
+
+/* floating (ngrok): detached card, rounded on all 4 corners, small gap to the window edges */
+.appShellRoot[data-variant='floating'] .appShellBody {
+  background-color: var(--ds-elevation-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--flx-panel-radius);
+  margin: var(--flx-panel-gap) var(--flx-panel-gap) var(--flx-panel-gap) 0;
+}
+
+/* Top of the sidebar in floating (workspace switcher) */
+.navbarHeaderSlot {
+  padding: 12px 12px 6px;
+}
+
+/* ── Topbar (inset): 3-column grid, center is truly centered on the viewport ── */
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: var(--ds-space-200);
+  height: var(--flx-topbar-height, 52px);
+  padding: 0 var(--ds-space-200);
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family-sans);
+}
+
+.topbarLeft {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-150);
+  min-width: 0;
+}
+
+.topbarLogo {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px; /* margin, not padding: survives consumer resets */
+}
+
+.topbarCenter {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+  min-width: 0;
+}
+
+.topbarRight {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+}
+
+@media (max-width: 768px) {
+  .topbarCenter {
+    display: none;
+  }
+}
+/* <<< flx-shell-variants:end */
