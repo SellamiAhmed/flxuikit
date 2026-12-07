@@ -735,9 +735,9 @@
   /* ============================================
      CANVAS — Layered Surface System (Dark)
      ============================================ */
-  --ds-canvas: #000000;
-  --ds-canvas-soft: #0a0a0a;
-  --ds-canvas-soft-2: #111111;
+  --ds-canvas: #0f0f0f; /* was #000000, deepest layer (sunken areas, inputs) */
+  --ds-canvas-soft: #151515; /* was #0a0a0a, main page and surface background */
+  --ds-canvas-soft-2: #1c1c1c; /* was #111111, hover, selected, skeleton */
 
   --ds-dark-neutral-0: #101214;
   --ds-dark-neutral-100: #161a1d;
@@ -808,13 +808,13 @@
   --ds-color-background-inverse-subtle-pressed: rgba(255, 255, 255, 0.16);
 
   /* CHANGED: was var(--ds-canvas) #000, which blended into the page */
-  --ds-color-background-neutral: #18181b;
-  --ds-color-background-neutral-hovered: #27272a;
+  --ds-color-background-neutral: #1f1f22; /* was #18181b */
+  --ds-color-background-neutral-hovered: #2a2a2e; /* was #27272a */
   --ds-color-background-neutral-pressed: #3f3f46;
   --ds-color-background-neutral-subtle: #00000000;
   /* CHANGED: was var(--ds-canvas) #000, same as the page background */
-  --ds-color-background-neutral-subtle-hovered: #18181b;
-  --ds-color-background-neutral-subtle-pressed: #27272a;
+  --ds-color-background-neutral-subtle-hovered: #1f1f22; /* was #18181b */
+  --ds-color-background-neutral-subtle-pressed: #2a2a2e; /* was #27272a */
   /* CHANGED: was var(--ds-canvas) #000, which gave dark text on black */
   --ds-color-background-neutral-bold: #fafafa;
   /* CHANGED: was #27272a */
@@ -1026,13 +1026,13 @@
   --ds-color-background-accent-gray-bolder-pressed: #e4e4e7;
 
   /* ── Border (Dark) ── */
-  --ds-color-border: #262626;
+  --ds-color-border: #2a2a2a; /* was #262626 */
   --ds-color-border-bold: #3f3f46;
   --ds-color-border-inverse: #ffffff;
   --ds-color-border-disabled: #262626;
   --ds-color-border-focused: #61afef;
   --ds-color-border-selected: #61afef;
-  --ds-color-border-input: #262626;
+  --ds-color-border-input: #2a2a2a;
   --ds-color-border-brand: #61afef;
 
   --ds-color-border-danger: #dc2626;

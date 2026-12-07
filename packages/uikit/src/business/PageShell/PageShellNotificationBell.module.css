@@ -20,7 +20,7 @@
 
   border-radius: 999px;
   background: var(--ds-color-background-danger-bold);
-  color: var(--ds-color-text-selected);
+  color: var(--ds-color-text-inverse);
 
   font-size: 11px;
   font-weight: 700;
@@ -57,4 +57,20 @@
 
   pointer-events: none;
   z-index: 1;
+}
+
+.trigger.trigger {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ds-color-text);
+}
+
+.trigger.trigger:hover {
+  background: var(--ds-color-background-neutral-subtle-hovered);
+}
+
+.trigger.trigger:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: 2px;
 }

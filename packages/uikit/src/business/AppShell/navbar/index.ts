@@ -9,4 +9,7 @@ export { NavMenuItem } from './NavMenuItem.js'
 export type { NavMenuItemProps } from './NavMenuItem.js'
 export { NavMenuSubItem } from './NavMenuSubItem.js'
 export type { NavMenuSubItemProps } from './NavMenuSubItem.js'
-
+export { NavMenuGroup } from './NavMenuGroup.js'
+export { NavbarInsetFooter, type NavbarInsetFooterLabels } from './NavbarInsetFooter.js'
+export { NavbarActionsContext, useNavbarActions } from './context/navbar-actions-context.js'
+export { NavbarCollapseContext } from './context/navbar-collapse-context.js'

@@ -1,6 +1,6 @@
 {
   "name": "@flxui/uikit",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "system UI kit built on Mantine v7",
   "repository": {
     "type": "git",
@@ -13,6 +13,7 @@
   "types": "dist/primitive/index.d.cts",
   "scripts": {
     "build": "vite build && tsx scripts/verify-dist.ts",
+    "build:icon": "tsx ./scripts/icon.ts",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -88,7 +89,6 @@
     "dompurify": "^3.4.12",
     "embla-carousel-react": "^7.0.5",
     "google-libphonenumber": "^3.2.30",
-    "lodash-es": "^4.17.21",
     "pretty-ms": "^9.3.0",
     "react-phone-input-2": "^2.15.1",
     "react-table": "^7.8.0",
@@ -115,6 +115,11 @@
     "@mantine/hooks": "7.17.8",
     "@mantine/modals": "7.17.8",
     "@mantine/notifications": "7.17.8",
+    "@svgr/babel-plugin-add-jsx-attribute": "^8.0.0",
+    "@svgr/babel-plugin-remove-jsx-attribute": "^8.0.0",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "@svgr/plugin-prettier": "^8.1.0",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -126,6 +131,8 @@
     "@types/react-window": "^1.8.5",
     "@vitejs/plugin-react": "^4.3.3",
     "jsdom": "^30.0.1",
+    "lodash-es": "^4.17.21",
+    "ora": "^10.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-hook-form": "^7.51.5",

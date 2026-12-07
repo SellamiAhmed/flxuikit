@@ -30,3 +30,8 @@ export type {
 } from './types.js'
 
 export { AppPageShell, type AppPageShellProps } from './AppPageShell.js'
+export { AppShellTopbar, type AppShellTopbarProps } from './container/AppShellTopbar.js'
+export { NavbarInsetFooter, type NavbarInsetFooterLabels } from './navbar/NavbarInsetFooter.js'
+export { AppShellVariantContext, useAppShellVariant } from './navbar/context/app-shell-variant-context.js'
+export { NavbarActionsContext, useNavbarActions } from './navbar/context/navbar-actions-context.js'
+export { NavMenuGroup } from './navbar/NavMenuGroup.js'
