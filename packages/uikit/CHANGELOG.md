@@ -1,5 +1,24 @@
 # @flxui/uikit
 
+## 1.0.17
+
+### Patch Changes
+
+- [`cb9ab33`](https://github.com/SellamiAhmed/flxuikit/commit/cb9ab331007b679936d2e629d46aa2ab6651d06d) Thanks [@SellamiAhmed](https://github.com/SellamiAhmed)! - - bump version
+  - Merge pull request [#20](https://github.com/SellamiAhmed/flxuikit/pull/20) from SellamiAhmed/changeset-release/v0
+  - release: bump versions
+  - chore(): resolve issue in apshell code
+  - feat: add inset variant appshell
+  - Merge branch 'feat/inset-variant' into v0
+  - add features icons and change variants on appshell and pageshell
+
+- [`0fcecab`](https://github.com/SellamiAhmed/flxuikit/commit/0fcecab67e41e9b1a20c2f05f328d1f345eeb5b0) Thanks [@SellamiAhmed](https://github.com/SellamiAhmed)! - - Merge pull request [#20](https://github.com/SellamiAhmed/flxuikit/pull/20) from SellamiAhmed/changeset-release/v0
+  - release: bump versions
+  - chore(): resolve issue in apshell code
+  - feat: add inset variant appshell
+  - Merge branch 'feat/inset-variant' into v0
+  - add features icons and change variants on appshell and pageshell
+
 ## 1.0.16
 
 ### Patch Changes

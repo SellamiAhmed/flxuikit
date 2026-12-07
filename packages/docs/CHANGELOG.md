@@ -1,5 +1,12 @@
 # @flxui/uikit-documentation
 
+## 0.1.20
+
+### Patch Changes
+
+- Updated dependencies [[`cb9ab33`](https://github.com/SellamiAhmed/flxuikit/commit/cb9ab331007b679936d2e629d46aa2ab6651d06d), [`0fcecab`](https://github.com/SellamiAhmed/flxuikit/commit/0fcecab67e41e9b1a20c2f05f328d1f345eeb5b0)]:
+  - @flxui/uikit@1.0.17
+
 ## 0.1.19
 
 ### Patch Changes
