@@ -13,7 +13,7 @@ const DOT_BG_TOKEN: Record<Color, TokenName> = {
   warning: 'color.background.warning.bold',
   success: 'color.background.success.bold',
   discovery: 'color.background.discovery.bold',
-  neutral: 'color.background.neutral.bold'
+  neutral: 'color.background.accent.gray.bolder'
 }
 
 export interface DotProps extends BoxProps {

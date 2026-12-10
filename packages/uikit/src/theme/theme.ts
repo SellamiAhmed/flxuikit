@@ -804,8 +804,8 @@ export function createAppTheme(colorScheme: 'light' | 'dark', fontConfig?: FontC
             neutral: {
               bold: 'color.background.neutral.bold',
               boldText: 'color.text.inverse',
-              lightBg: 'color.background.neutral.subtle',
-              lightBgHover: 'color.background.neutral.subtle.hovered',
+              lightBg: 'color.background.neutral',
+              lightBgHover: 'color.background.neutral.hovered',
               text: 'color.text',
               border: 'color.border'
             }
@@ -848,10 +848,10 @@ export function createAppTheme(colorScheme: 'light' | 'dark', fontConfig?: FontC
             },
             // neutral white "chip" style — Alex / Anna / country badges in the reference image
             chip: {
-              backgroundColor: token(byColor.neutral.lightBg),
+              backgroundColor: token('color.background.neutral.subtle'),
               color: token(byColor.neutral.text),
               '&:hover': {
-                backgroundColor: token(byColor.neutral.lightBgHover)
+                backgroundColor: token('color.background.neutral.subtle.hovered')
               }
             }
           }
@@ -1252,17 +1252,26 @@ export function createAppTheme(colorScheme: 'light' | 'dark', fontConfig?: FontC
       // ── Tooltip ──
       Tooltip: {
         defaultProps: {
-          withArrow: true
+          withArrow: true,
+          arrowSize: 8,
+          arrowRadius: 2
         },
         styles: (theme: MantineTheme) => {
           return {
             tooltip: {
+              '--tooltip-bg': token('elevation.surface.overlay'),
+              '--tooltip-color': token('color.text'),
               backgroundColor: token('elevation.surface.overlay'),
               color: token('color.text'),
               border: `1px solid ${token('color.border')}`,
               borderRadius: '6px',
               fontSize: 12,
               padding: '6px 10px'
+            },
+            arrow: {
+              backgroundColor: token('elevation.surface.overlay'),
+              border: 'none',
+              boxShadow: `0 0 0 1px ${token('color.border')}`
             }
           }
         }

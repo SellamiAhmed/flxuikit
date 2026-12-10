@@ -18,6 +18,7 @@
   width: var(--app-shell-navbar-width, 240px);
   transition: width 200ms ease;
   overflow: hidden;
+  grid-area: navbar; /* compound AppShell root is a CSS grid; ignored in a flex row */
 }
 
 .navbarWrapper[data-hidden='true'] {
@@ -177,9 +178,6 @@
   line-height: 1.2;
   cursor: pointer;
   text-align: left;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
 }
 .navItem.navItem,
 .navButton.navButton {
@@ -204,10 +202,16 @@
 .navButton:hover {
   color: var(--ds-color-text) !important;
   background: var(--ds-color-background-neutral-subtle-hovered);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .navButton:hover .navLeadIcon {
   color: var(--ds-color-icon-brand);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .navButton:focus-visible {
@@ -229,6 +233,10 @@
 
 .navLeadIcon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--flx-nav-icon-size, 16px); /* override if you pass bigger icons: --flx-nav-icon-size: 18px */
+  height: var(--flx-nav-icon-size, 16px);
   line-height: 1;
   flex-shrink: 0;
   transition: color 150ms ease;
@@ -311,6 +319,9 @@
 .childLink:hover {
   color: var(--ds-color-text) !important;
   background: var(--ds-color-background-neutral-subtle-hovered);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .childLink:focus-visible {
@@ -445,6 +456,20 @@
 /* Scoped by [data-chrome] (inset + floating) and [data-variant='floating'], both set by <Navbar />.
    They out-specify the base !important rules on purpose (same pattern you already use). */
 
+/* The navbar must not depend on the host app's resets (Tailwind preflight, custom CSS…).
+   :where() has zero specificity, so .group / .groupList keep their own margins. */
+.navbar,
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+}
+
+:where(.navbar) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 /* Sidebar sits directly on the chrome: no fill, no hairline (the panel draws the edge) */
 .navbarWrapper[data-chrome] {
   background: transparent;
@@ -535,7 +560,7 @@
   font-size: 12px;
   font-weight: 500;
   margin: 8px 0 4px;
-  padding: 0 8px;
+  padding: 0 9px;
 }
 
 .navbar[data-variant='floating'] .childLink {
@@ -581,6 +606,40 @@
   background: var(--ds-color-border);
 }
 
+/* ── Collapsible group title (<NavMenuGroup collapsible>) ── */
+.groupLabel[type='button'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.groupLabel[type='button']:hover {
+  color: var(--ds-color-text);
+}
+
+.groupLabel[type='button']:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: -2px;
+}
+
+.groupChevron {
+  transition: transform 150ms ease;
+}
+
+.groupChevronOpen {
+  transform: rotate(90deg);
+}
+
+/* `display: flex` on .groupList would otherwise beat the browser rule for [hidden] */
+.groupList[hidden] {
+  display: none;
+}
+
 /* ── Footer (inset/floating) ── */
 .insetFooterList {
   list-style: none;
@@ -608,7 +667,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  color: var(--ds-color-text);
+  color: var(--ds-color-text-subtle);
   background: transparent;
 }
 

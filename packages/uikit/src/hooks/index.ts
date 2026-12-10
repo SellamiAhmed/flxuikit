@@ -25,6 +25,7 @@ export {
   useWindowEvent,
   useWindowScroll,
   useScrollSpy,
+  useClipboard,
 
   // State management
   useCounter,

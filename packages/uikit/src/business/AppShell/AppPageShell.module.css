@@ -156,13 +156,14 @@
 
 /* ── Body (the single vertical scroller) ── */
 .body {
-  scroll-behavior: smooth;
-
-  /* Light, Vercel-style scrollbar */
   scrollbar-width: thin;
   scrollbar-color: var(--ds-color-border) transparent;
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  .body {
+    scroll-behavior: smooth;
+  }
+}
 .body::-webkit-scrollbar {
   width: 10px;
 }

@@ -1,3 +1,8 @@
+/* ============================================================
+   AppShell / index.module.css — FULL FILE (flex structure:
+   AppShellRoot > banner + topbar + AppShellMain(row) > Navbar + AppShellBody)
+   ============================================================ */
+
 .appShellRoot {
   height: 100vh;
   height: 100dvh;
@@ -14,13 +19,10 @@
   flex-direction: row;
 }
 
-.appShellMain[data-height-flex] {
-  flex: 1;
-}
-
 .appShellBody {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   overflow: hidden;
   background-color: var(--ds-elevation-surface);
 }
@@ -37,10 +39,15 @@
   padding: 8px 12px;
 }
 
+/* The menu is a <ul>: it MUST reset the browser's default list padding/margin.
+   (The same class in navbar/index.module.css is a different CSS-module class, so it does not apply here.) */
 .navbarMenu {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .navbarFooterSection {
@@ -106,6 +113,7 @@
 }
 
 .topbarLeft {
+  grid-column: 1;
   justify-self: start;
   display: flex;
   align-items: center;
@@ -120,6 +128,7 @@
 }
 
 .topbarCenter {
+  grid-column: 2;
   justify-self: center;
   display: flex;
   align-items: center;
@@ -128,6 +137,7 @@
 }
 
 .topbarRight {
+  grid-column: 3;
   justify-self: end;
   display: flex;
   align-items: center;

@@ -1,3 +1,15 @@
+/* ── Label / description ── */
+.label {
+  line-height: 20px;
+  margin-bottom: 6px;
+  color: var(--ds-color-text-subtle);
+  font-weight: 500;
+}
+
+.description {
+  color: var(--ds-color-text-subtlest);
+}
+
 /* ── Input ── */
 .input {
   font-family: var(--ds-font-family-sans);
@@ -6,13 +18,21 @@
   background: var(--ds-canvas);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-space-075);
-  padding: 0 var(--ds-space-150);
-  display: flex;
-  align-items: center;
   transition: border-color 100ms ease;
 }
 
-/* size scaling — mirrors InputSizes used by getInputStyles for other primitives */
+/* ── Section-aware padding: reserve room for icon / chevron ──
+   Mantine puts data-with-*-section on the wrapper, not the input.
+   Doubled class bumps specificity over Mantine's own rules. */
+.wrapper[data-with-left-section] .input.input {
+  padding-inline-start: var(--input-left-section-width, var(--input-height));
+}
+
+.wrapper[data-with-right-section] .input.input {
+  padding-inline-end: var(--input-right-section-width, var(--input-height));
+}
+
+/* ── Size scaling ── */
 .input[data-size='xs'] {
   min-height: 30px;
 }
@@ -30,7 +50,7 @@
 }
 
 .input::placeholder {
-  color: var(--ds-color-text-subtle);
+  color: var(--ds-color-text-subtlest);
   opacity: 1;
 }
 
@@ -57,14 +77,44 @@
   color: var(--ds-color-text-danger);
 }
 
-.input[data-error]:hover:not([data-disabled]) {
-  border-color: var(--ds-color-border-danger);
-}
-
+.input[data-error]:hover:not([data-disabled]),
 .input[data-error]:focus,
 .input[data-error]:focus-within {
   border-color: var(--ds-color-border-danger);
 }
+
+/* ── Sections (left icon, chevron, clear button) ── */
+.section {
+  color: var(--ds-color-text-subtlest);
+}
+
+.section svg {
+  color: inherit;
+}
+
+/* ── MultiSelect ── */
+.pillsList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-space-050);
+}
+
+.pill {
+  border-radius: 6px;
+  background-color: var(--ds-elevation-surface-raised-hovered);
+  color: var(--ds-color-text);
+}
+
+.inputField {
+  color: var(--ds-color-text);
+}
+
+.inputField::placeholder {
+  color: var(--ds-color-text-subtlest);
+  opacity: 1;
+}
+
 /* ── Error message ── */
 .error {
   color: var(--ds-color-text-danger);

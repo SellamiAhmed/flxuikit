@@ -119,6 +119,10 @@ export function Select(props: SelectProps) {
       {...allProps}
       value={typeof allProps.value === 'string' ? allProps.value : null}
       classNames={{
+        wrapper: classes.wrapper,
+        label: classes.label,
+        description: classes.description,
+        section: classes.section,
         input: classes.input,
         error: classes.error,
         dropdown: classes.dropdown,
@@ -141,12 +145,19 @@ export function MultiSelect(props: MultiSelectProps) {
       value={Array.isArray(allProps.value) ? allProps.value : allProps.value ? [allProps.value] : []}
       onChange={allProps.onChange as (value: string[]) => void}
       classNames={{
+        wrapper: classes.wrapper,
+        label: classes.label,
+        description: classes.description,
+        section: classes.section,
         input: classes.input,
         error: classes.error,
         dropdown: classes.dropdown,
         option: classes.option,
         empty: classes.empty,
-        groupLabel: classes.groupLabel
+        groupLabel: classes.groupLabel,
+        pillsList: classes.pillsList,
+        pill: classes.pill,
+        inputField: classes.inputField
       }}
     />
   )
