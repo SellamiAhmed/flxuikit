@@ -1,5 +1,12 @@
 # @flxui/uikit
 
+## 1.0.20
+
+### Patch Changes
+
+- [`8a39543`](https://github.com/SellamiAhmed/flxuikit/commit/8a39543294c10bd1e90b1544c9957f876ed23c87) Thanks [@SellamiAhmed](https://github.com/SellamiAhmed)! - - Merge branch 'v0' of https://github.com/SellamiAhmed/flxuikit into v0
+  - chore(): fixes ui in protable navbar , dotbadge
+
 ## 1.0.19
 
 ### Patch Changes
