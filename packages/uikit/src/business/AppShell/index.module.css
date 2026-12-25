@@ -32,11 +32,11 @@
 }
 
 .navbarAboveMenu {
-  padding: 8px 12px;
+  padding: 8px var(--flx-nav-section-pad-x, 12px);
 }
 
 .navbarMenuSection {
-  padding: 8px 12px;
+  padding: 8px var(--flx-nav-section-pad-x, 12px);
 }
 
 /* The menu is a <ul>: it MUST reset the browser's default list padding/margin.
@@ -51,7 +51,7 @@
 }
 
 .navbarFooterSection {
-  padding: 8px 12px 12px;
+  padding: 8px var(--flx-nav-section-pad-x, 12px) 12px;
 }
 
 .navbarFooter {
@@ -95,7 +95,43 @@
 
 /* Top of the sidebar in floating (workspace switcher) */
 .navbarHeaderSlot {
-  padding: 12px 12px 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  /* card header is 56px, preceded by the panel gap → logo and breadcrumb share one center line,
+     whatever the height of the slot content */
+  min-height: calc(var(--flx-panel-gap, 6px) + 56px);
+  padding: var(--flx-panel-gap, 6px) var(--flx-nav-section-pad-x, 12px) 0;
+}
+
+/* ── Density presets (inset + floating) ──
+   'comfortable' is the default: every token falls back to it in navbar/index.module.css.
+   Wrapped in :where() → specificity 0: an app can override ANY token on `.flexui-app-shell-root`
+   (same element, one class) without !important. Later rules win, so keep the order: variant, then density. */
+:where(.appShellRoot[data-variant='inset']) {
+  /* Neon: slightly taller rows, small uppercase titles */
+  --flx-nav-item-height: 32px;
+  --flx-nav-item-pad-x: 10px;
+  --flx-nav-item-radius: 6px;
+  --flx-nav-font-group: 11px;
+}
+
+:where(.appShellRoot[data-chrome][data-density='compact']) {
+  --flx-nav-item-height: 26px;
+  --flx-nav-item-pad-x: 8px;
+  --flx-nav-item-gap: 8px;
+  --flx-nav-item-radius: 6px;
+  --flx-nav-row-gap: 0px;
+  --flx-nav-rail-size: 34px;
+  --flx-nav-font-item: 13px;
+  --flx-nav-font-sub: 12px;
+  --flx-nav-font-group: 11px;
+  --flx-nav-group-gap: 2px;
+  --flx-nav-group-label-top: 6px;
+  --flx-nav-group-label-bottom: 0px;
+  --flx-nav-sub-pad-y: 3px;
+  --flx-nav-sub-gap-top: 1px;
+  --flx-nav-sub-gap-bottom: 2px;
 }
 
 /* ── Topbar (inset): 3-column grid, center is truly centered on the viewport ── */

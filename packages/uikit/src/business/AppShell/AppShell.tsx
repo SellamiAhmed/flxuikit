@@ -9,7 +9,11 @@ import { AppShellMain } from './container/AppShellMain.js'
 import { AppShellRoot } from './container/AppShellRoot.js'
 import { AppShellTopbar, type AppShellTopbarProps } from './container/AppShellTopbar.js'
 import classes from './index.module.css'
-import { AppShellVariant, AppShellVariantContext } from './navbar/context/app-shell-variant-context.js'
+import {
+  AppShellVariantContext,
+  type AppShellDensity,
+  type AppShellVariant
+} from './navbar/context/app-shell-variant-context.js'
 import { NavMenuRefContext } from './navbar/context/nav-menu-ref-context.js'
 import { NavbarActionsContext, type NavbarActions } from './navbar/context/navbar-actions-context.js'
 import { NavbarCollapseContext } from './navbar/context/navbar-collapse-context.js'
@@ -28,6 +32,11 @@ export type NavbarSlot = React.ReactNode | ((state: { collapsed: boolean }) => R
 export interface AppShellProps {
   /** 'sidebar' (default, unchanged) | 'inset' (Neon-style) | 'floating' (ngrok-style). */
   variant?: AppShellVariant
+  /**
+   * Sidebar rhythm and type scale: 'comfortable' (default) | 'compact'.
+   * Only affects variant="inset" / "floating". Fine-tune with the --flx-nav-* tokens.
+   */
+  density?: AppShellDensity
   /** Global top bar. Only rendered when variant="inset". */
   topbar?: AppShellTopbarProps
   banner?: React.ReactNode
@@ -61,7 +70,14 @@ export interface AppShellProps {
   children: React.ReactNode
 }
 
-export const AppShell = ({ variant = 'sidebar', topbar, banner, navbar, children }: AppShellProps) => {
+export const AppShell = ({
+  variant = 'sidebar',
+  density = 'comfortable',
+  topbar,
+  banner,
+  navbar,
+  children
+}: AppShellProps) => {
   const isInset = variant === 'inset'
   const isFloating = variant === 'floating'
   const isChrome = isInset || isFloating
@@ -109,7 +125,7 @@ export const AppShell = ({ variant = 'sidebar', topbar, banner, navbar, children
   return (
     <AppShellVariantContext.Provider value={variant}>
       <NavbarActionsContext.Provider value={actions}>
-        <AppShellRoot variant={variant}>
+        <AppShellRoot variant={variant} density={density}>
           <Box ref={bannerRef} className={classes.appShellBanner}>
             {banner}
           </Box>

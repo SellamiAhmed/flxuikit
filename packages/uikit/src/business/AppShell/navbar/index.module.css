@@ -178,6 +178,9 @@
   line-height: 1.2;
   cursor: pointer;
   text-align: left;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 .navItem.navItem,
 .navButton.navButton {
@@ -202,16 +205,10 @@
 .navButton:hover {
   color: var(--ds-color-text) !important;
   background: var(--ds-color-background-neutral-subtle-hovered);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
 }
 
 .navButton:hover .navLeadIcon {
   color: var(--ds-color-icon-brand);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
 }
 
 .navButton:focus-visible {
@@ -240,6 +237,12 @@
   line-height: 1;
   flex-shrink: 0;
   transition: color 150ms ease;
+}
+
+/* the svg attributes (width/height) have the lowest priority: this rule makes every icon the same size */
+.navLeadIcon > svg {
+  width: var(--flx-nav-icon-size, 16px);
+  height: var(--flx-nav-icon-size, 16px);
 }
 
 .navLabel {
@@ -319,9 +322,6 @@
 .childLink:hover {
   color: var(--ds-color-text) !important;
   background: var(--ds-color-background-neutral-subtle-hovered);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
 }
 
 .childLink:focus-visible {
@@ -442,6 +442,11 @@
   line-height: 1;
 }
 
+.railNavIcon > svg {
+  width: var(--flx-nav-icon-size, 16px);
+  height: var(--flx-nav-icon-size, 16px);
+}
+
 .railBadgeDot {
   position: absolute;
   top: 6px;
@@ -457,7 +462,8 @@
    They out-specify the base !important rules on purpose (same pattern you already use). */
 
 /* The navbar must not depend on the host app's resets (Tailwind preflight, custom CSS…).
-   :where() has zero specificity, so .group / .groupList keep their own margins. */
+   The WHOLE selector is wrapped in :where() → specificity 0, so any class rule
+   (.childList { margin-left }, .groupList…) still wins, whatever the source order. */
 .navbar,
 .navbar *,
 .navbar *::before,
@@ -470,6 +476,7 @@
   padding: 0;
   list-style: none;
 }
+
 /* Sidebar sits directly on the chrome: no fill, no hairline (the panel draws the edge) */
 .navbarWrapper[data-chrome] {
   background: transparent;
@@ -480,60 +487,194 @@
   box-shadow: none;
 }
 
-/* Active = filled pill */
+/* ============================================================
+   COLOR TOKENS for nav items (inset + floating)
+   Override any of them in the app, on `.flexui-app-shell-root` or any ancestor:
+
+     --flx-nav-text            item label
+     --flx-nav-icon            item icon
+     --flx-nav-hover-bg        item hover background
+     --flx-nav-hover-text      item hover label
+     --flx-nav-active-bg       active item background (pill)
+     --flx-nav-active-text     active item label
+     --flx-nav-active-icon     active item icon
+     --flx-nav-sub-text        sub-item label
+     --flx-nav-sub-hover-text  sub-item hover label
+     --flx-nav-sub-active-bg   active sub-item background
+     --flx-nav-sub-active-text active sub-item label
+     --flx-nav-group-text      group titles
+
+   Every rule below reads `var(--token, default)`, so nothing needs !important in your app.
+   Order matters: default → hover → active → active:hover.
+   ============================================================ */
+
+/* Hierarchy of grays (ngrok-like), all derived from the theme so light AND dark stay coherent:
+     group title  → subtle            (quietest)
+     sub-item     → subtle
+     item label   → subtle            (same as sub-items; hover/active carry the emphasis)
+     icon         → subtle
+     hover/active → full text          (strongest)                                           */
+.navbar[data-chrome] {
+  --flx-nav-text-default: var(--ds-color-text-subtle);
+}
+
+/* 1. Default state */
+.navbar[data-chrome] .navButton.navButton {
+  color: var(--flx-nav-text, var(--flx-nav-text-default)) !important;
+}
+
+.navbar[data-chrome] .navButton.navButton .navLeadIcon {
+  color: var(--flx-nav-icon, var(--ds-color-text-subtle));
+}
+
+.navbar[data-chrome] .railNavButton.railNavButton {
+  color: var(--flx-nav-icon, var(--ds-color-text-subtle)) !important;
+}
+
+.navbar[data-chrome] .childLink.childLink {
+  color: var(--flx-nav-sub-text, var(--ds-color-text-subtle)) !important;
+}
+
+.navbar[data-chrome] .groupLabel {
+  color: var(--flx-nav-group-text, var(--ds-color-text-subtle));
+}
+
+/* 2. Hover */
+.navbar[data-chrome] .navButton.navButton:hover,
+.navbar[data-chrome] .railNavButton.railNavButton:hover {
+  background: var(--flx-nav-hover-bg, var(--ds-color-interaction-hovered));
+  color: var(--flx-nav-hover-text, var(--ds-color-text)) !important;
+}
+
+.navbar[data-chrome] .childLink.childLink:hover {
+  background: var(--flx-nav-hover-bg, var(--ds-color-interaction-hovered));
+  color: var(--flx-nav-sub-hover-text, var(--ds-color-text)) !important;
+}
+
+/* 3. Active = filled pill */
 .navbar[data-chrome] .navButton.navButton.active,
 .navbar[data-chrome] .navButton.navButton[data-active=''],
 .navbar[data-chrome] .navButton.navButton[data-active='true'],
 .navbar[data-chrome] .railNavButton.railNavButton.railNavButtonActive,
 .navbar[data-chrome] .railNavButton.railNavButton[data-active='true'] {
-  background: var(--flx-item-active-bg);
-  color: var(--ds-color-text) !important;
+  background: var(--flx-nav-active-bg, var(--flx-item-active-bg));
+  color: var(--flx-nav-active-text, var(--ds-color-text)) !important;
   font-weight: 600;
 }
 
 .navbar[data-chrome] .navButton.navButton.active .navLeadIcon,
 .navbar[data-chrome] .navButton.navButton[data-active='true'] .navLeadIcon {
-  color: var(--ds-color-icon-brand);
+  color: var(--flx-nav-active-icon, var(--ds-color-icon-brand));
 }
 
-/* Hover must not hide the active fill */
-.navbar[data-chrome] .navButton:hover,
-.navbar[data-chrome] .railNavButton:hover {
-  background: var(--ds-color-interaction-hovered);
-}
-
-.navbar[data-chrome] .navButton.navButton.active:hover,
-.navbar[data-chrome] .railNavButton.railNavButton.railNavButtonActive:hover {
-  background: var(--flx-item-active-bg);
-}
-
-/* Sub-items follow the same pill language (instead of the brand-tinted style) */
 .navbar[data-chrome] .childLink.childLink.active,
 .navbar[data-chrome] .childLink.childLink[data-active='true'] {
-  background: var(--flx-item-active-bg);
-  color: var(--ds-color-text) !important;
+  background: var(--flx-nav-sub-active-bg, var(--flx-nav-active-bg, var(--flx-item-active-bg)));
+  color: var(--flx-nav-sub-active-text, var(--ds-color-text)) !important;
   font-weight: 500;
 }
 
-.navbar[data-chrome] .childLink:hover {
-  background: var(--ds-color-interaction-hovered);
+/* 4. Active + hover keeps the active look */
+.navbar[data-chrome] .navButton.navButton.active:hover,
+.navbar[data-chrome] .navButton.navButton[data-active='true']:hover,
+.navbar[data-chrome] .railNavButton.railNavButton.railNavButtonActive:hover,
+.navbar[data-chrome] .railNavButton.railNavButton[data-active='true']:hover {
+  background: var(--flx-nav-active-bg, var(--flx-item-active-bg));
+  color: var(--flx-nav-active-text, var(--ds-color-text)) !important;
 }
 
 .navbar[data-chrome] .childLink.childLink.active:hover {
-  background: var(--flx-item-active-bg);
+  background: var(--flx-nav-sub-active-bg, var(--flx-nav-active-bg, var(--flx-item-active-bg)));
+  color: var(--flx-nav-sub-active-text, var(--ds-color-text)) !important;
 }
 
-/* ── floating (ngrok): dark labels, quiet grey icons, regular weight, tight density ── */
+/* Visible keyboard focus (the base file removes the outline without a replacement) */
+.navbar[data-chrome] .navButton:focus-visible,
+.navbar[data-chrome] .railNavButton:focus-visible,
+.navbar[data-chrome] .childLink:focus-visible {
+  outline: var(--flx-focus-ring);
+  outline-offset: -2px;
+}
+
+/* ============================================================
+   GEOMETRY TOKENS (inset + floating)
+   The presets ('comfortable' = defaults below, 'compact') live in AppShell/index.module.css and are
+   selected with <AppShell density="…">. Override any token in the app, on `.flexui-app-shell-root`:
+
+     --flx-nav-section-pad-x      sidebar side padding                      12px
+     --flx-nav-item-height        row height                                28px
+     --flx-nav-item-pad-x         row horizontal padding                    8px
+     --flx-nav-item-gap           icon ↔ label                              10px
+     --flx-nav-item-radius        pill radius                               8px
+     --flx-nav-row-gap            space between rows                        1px
+     --flx-nav-icon-size          icon box + svg                            16px
+     --flx-nav-rail-size          rail button (collapsed sidebar)           40px
+     --flx-nav-font-item          item label                                14px
+     --flx-nav-font-sub           sub-item label                            13px
+     --flx-nav-font-group         group title                               12px
+     --flx-nav-group-gap          space after a group                       6px
+     --flx-nav-group-label-top    above a group title                       8px
+     --flx-nav-group-label-bottom below a group title                       2px
+     --flx-nav-sub-pad-y          sub-item vertical padding                 4px
+     --flx-nav-sub-gap-top/-bottom  around a sub-item list                  2px / 4px
+     --flx-nav-sub-indent         auto = sub-item label aligned with item label
+
+   Rows use min-height + vertical centering (no vertical padding), so a token change never
+   makes rows jump by a pixel.
+   ============================================================ */
+
+/* Rows */
+.navbar[data-chrome] .navButton.navButton {
+  min-height: var(--flx-nav-item-height, 28px);
+  padding: 0 var(--flx-nav-item-pad-x, 8px);
+  gap: var(--flx-nav-item-gap, 10px);
+  border-radius: var(--flx-nav-item-radius, 8px);
+  font-size: var(--flx-nav-font-item, 14px);
+}
+
+.navbar[data-chrome] .railNavButton.railNavButton {
+  width: var(--flx-nav-rail-size, 40px);
+  height: var(--flx-nav-rail-size, 40px);
+  border-radius: calc(var(--flx-nav-item-radius, 8px) + 2px);
+}
+
+.navbar[data-chrome] .navItem {
+  margin-bottom: 0; /* spacing comes from --flx-nav-row-gap only */
+}
+
+/* Groups */
+.navbar[data-chrome] .groupList,
+.navbar[data-chrome] .insetFooterList {
+  gap: var(--flx-nav-row-gap, 1px); /* footer rows use the same pitch as the menu rows (was 2px → 30px vs 29px) */
+}
+
+.navbar[data-chrome] .group {
+  margin-bottom: var(--flx-nav-group-gap, 6px);
+}
+
+.navbar[data-chrome] .groupLabel {
+  font-size: var(--flx-nav-font-group, 12px);
+  margin: var(--flx-nav-group-label-top, 8px) 0 var(--flx-nav-group-label-bottom, 2px);
+  /* title text starts on the same column as the icons: border 1px + row padding */
+  padding: 0 calc(var(--flx-nav-item-pad-x, 8px) + 1px);
+}
+
+/* Sub-items: the indent is DERIVED (border + icon + gap), so the sub-item label always lines up with
+   the parent label, whatever the density or icon size */
+.navbar[data-chrome] .childList {
+  margin: var(--flx-nav-sub-gap-top, 2px) 0 var(--flx-nav-sub-gap-bottom, 4px)
+    var(--flx-nav-sub-indent, calc(1px + var(--flx-nav-icon-size, 16px) + var(--flx-nav-item-gap, 10px)));
+}
+
+.navbar[data-chrome] .childLink {
+  padding: var(--flx-nav-sub-pad-y, 4px) var(--flx-nav-item-pad-x, 8px);
+  border-radius: var(--flx-nav-item-radius, 8px);
+  font-size: var(--flx-nav-font-sub, 13px);
+}
+
+/* ── floating (ngrok): quiet look. Colors only; geometry comes from the tokens above. ── */
 .navbar[data-variant='floating'] .navButton.navButton {
-  color: var(--ds-color-text) !important;
-  min-height: 28px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  gap: 10px;
-}
-
-.navbar[data-variant='floating'] .navButton.navButton .navLeadIcon {
-  color: var(--ds-color-text-subtle);
+  color: var(--flx-nav-text, var(--flx-nav-text-default)) !important;
 }
 
 .navbar[data-variant='floating'] .navButton.navButton.active,
@@ -543,33 +684,24 @@
 
 .navbar[data-variant='floating'] .navButton.navButton.active .navLeadIcon,
 .navbar[data-variant='floating'] .navButton.navButton[data-active='true'] .navLeadIcon {
-  color: var(--ds-color-text);
-}
-
-.navbar[data-variant='floating'] .navItem {
-  margin-bottom: 1px;
-}
-
-.navbar[data-variant='floating'] .groupList {
-  gap: 1px;
+  color: var(--flx-nav-active-icon, var(--ds-color-text));
 }
 
 .navbar[data-variant='floating'] .groupLabel {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 12px;
-  font-weight: 500;
-  margin: 8px 0 4px;
-  padding: 0 9px;
+  font-weight: 400;
 }
 
-.navbar[data-variant='floating'] .childLink {
-  padding: 4px 8px;
-  border-radius: 8px;
-}
-
+/* floating: the hairline belongs to the account row itself (shown even with no utilities above) */
 .navbar[data-variant='floating'] .insetFooterDivider {
-  margin: 8px 0;
+  display: none;
+}
+
+.navbar[data-variant='floating'] .footerAccount {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ds-color-border);
 }
 
 /* ── NavMenuGroup ── */
@@ -652,7 +784,7 @@
 
 .insetFooterDivider {
   height: 1px;
-  margin: 8px -12px; /* bleeds over the section's 12px side padding */
+  margin: 8px calc(-1 * var(--flx-nav-section-pad-x, 12px)); /* bleeds over the section's side padding */
   background: var(--ds-color-border);
 }
 
@@ -667,7 +799,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  color: var(--ds-color-text-subtle);
+  color: var(--ds-color-text);
   background: transparent;
 }
 
