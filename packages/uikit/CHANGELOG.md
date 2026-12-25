@@ -1,5 +1,11 @@
 # @flxui/uikit
 
+## 1.0.19
+
+### Patch Changes
+
+- [`6f4f3cc`](https://github.com/SellamiAhmed/flxuikit/commit/6f4f3cc66b8157b8c13c3dce1fdf5b291c480de1) Thanks [@SellamiAhmed](https://github.com/SellamiAhmed)! - - publish version
+
 ## 1.0.18
 
 ### Patch Changes
